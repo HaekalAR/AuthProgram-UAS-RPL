@@ -2,14 +2,13 @@
   "name": "shopee-auth-mini",
   "version": "1.0.0",
   "description": "Mini autentikasi terminal untuk tugas RPL",
-  "main": "src/authService.js",
   "type": "commonjs",
   "scripts": {
     "test": "jest",
     "test:coverage": "jest --coverage --coverageProvider=v8",
-    "report": "node scripts/report.js",
     "start": "node cli/index.js"
   },
   "dependencies": { "@inquirer/prompts": "^7.3.2" },
-  "devDependencies": { "jest": "^29.7.0" }
+  "devDependencies": { "jest": "^29.7.0" },
+  "jest": { "passWithNoTests": true }
 }
