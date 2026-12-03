@@ -1,6 +1,6 @@
 ﻿# Shopee Auth Mini
 
-Proyek mini autentikasi berbasis terminal untuk tugas RPL. Penyimpanan akun hanya in-memory; OTP WhatsApp disimulasikan dan kodenya ditampilkan di terminal.
+Sistem Autentikasi Shopee Mini berbasis terminal (Terminal User Interface) untuk tugas UAS Rekayasa Perangkat Lunak kelompok 5 Informatika kelas B angkatan 25. Penyimpanan akun hanya menggunakan in-memory, simulasi kode OTP dan kodenya diteampilkan lewat terminal.
 
 ## Instalasi
 
