@@ -24,10 +24,14 @@
   `verifyOTP(phone, code, purpose)`; boleh menyediakan method kirim ulang sebagai pelengkap.
 - `src/services/AuthService.js`: `register(data)`, `login(username, password)`,
   `loginWithOTP(phone, code)`, `logout(token)`, `resetPassword(phone, newPass)`, serta
-  pelengkap sequence `requestOtp`, `verifyOtp`, `createPassword`.
+  pelengkap sequence `requestOtp`, `verifyOtp`, `createPassword`; adapter TUI `resendOtp`
+  dan pemeriksaan sesi aktif `current`.
 - `src/db/Database.js`: `cekDuplikasi`, `simpanAkun`, `simpanKodeOTP`, `ambilKodeOTP`,
-  `cariUserByUsername`, `cariUserByPhone`, `simpanSession`, `cariSession`.
+  `hapusKodeOTP`, `cariUserByUsername`, `cariUserByPhone`, `updatePasswordHash`,
+  `simpanSession`, `cariSession`.
+  `cekDuplikasi` mengembalikan `'username'`, `'phone'`, atau `null`.
 - `cli/index.js`: lifeline Halaman Autentikasi.
+- CLI menerima `--demo` untuk jeda resend 3 detik dan `--otp-login` untuk mewajibkan OTP saat login.
 - Nilai `phone`, `password`, `code`, dan `token` selalu string; tipe diubah menjadi string
   agar nol awal nomor HP tidak hilang.
 
@@ -44,8 +48,9 @@
 - OTP sekali pakai setelah verifikasi sukses.
 - `LOGIN_REQUIRES_OTP` default `false` (ASUMSI), tetapi dapat dioverride saat tes.
 - Session berlaku satu jam (ASUMSI); logout menginvalidasi session dan aman bila sesi tidak ada.
+- Token Session adalah string hex dari 32 byte acak kriptografis.
 - Reset password memerlukan OTP purpose `RESET_PASSWORD` dan akun terdaftar. Nomor belum
-  terdaftar memberi pesan `Nomor HP belum terdaftar` (ASUMSI).
+  terdaftar mengembalikan `PHONE_NOT_REGISTERED` dengan pesan `Nomor HP belum terdaftar` (ASUMSI).
 
 ## Teks pesan persis
 
@@ -70,6 +75,9 @@ Simpan semua teks berikut di `src/messages.js`:
 | OTP_NOT_REQUESTED | Kode OTP belum diminta (ASUMSI) |
 | OTP_RESEND_TOO_SOON | Tunggu beberapa saat sebelum mengirim ulang kode (ASUMSI) |
 | ACCOUNT_NOT_FOUND | Nomor HP belum terdaftar (ASUMSI) |
+| PHONE_NOT_REGISTERED | Nomor HP belum terdaftar |
+
+Pada pesan `PHONE_NOT_REGISTERED`, `(ASUMSI)` menandai sumber aturannya dan bukan bagian dari teks pesan.
 
 ## Aturan implementasi dan verifikasi
 

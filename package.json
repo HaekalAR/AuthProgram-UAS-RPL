@@ -6,6 +6,7 @@
   "scripts": {
     "test": "jest",
     "test:coverage": "jest --coverage --coverageProvider=v8",
+    "report": "node scripts/report.js",
     "start": "node cli/index.js"
   },
   "dependencies": { "@inquirer/prompts": "^7.3.2" },

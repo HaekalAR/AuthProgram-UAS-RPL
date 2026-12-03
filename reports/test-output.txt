@@ -1,0 +1,91 @@
+-----------------|---------|----------|---------|---------|-----------------------------------------------
+File             | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                             
+-----------------|---------|----------|---------|---------|-----------------------------------------------
+All files        |   95.41 |    71.63 |   91.78 |   95.41 |                                               
+ src             |     100 |    81.57 |     100 |     100 |                                               
+  config.js      |     100 |      100 |     100 |     100 |                                               
+  messages.js    |     100 |      100 |     100 |     100 |                                               
+  validators.js  |     100 |    81.57 |     100 |     100 | 28-30,38,44,50,72,86-88,92,98,102,117-119,123 
+ src/db          |     100 |    53.19 |     100 |     100 |                                               
+  Database.js    |     100 |    53.19 |     100 |     100 | 15-19,29-39,47-55,72,79,103-105,112-118       
+ src/models      |     100 |      100 |     100 |     100 |                                               
+  OTPCode.js     |     100 |      100 |     100 |     100 |                                               
+  Session.js     |     100 |      100 |     100 |     100 |                                               
+  User.js        |     100 |      100 |     100 |     100 |                                               
+ src/services    |    90.9 |    69.34 |   84.61 |    90.9 |                                               
+  AuthService.js |   88.47 |    65.93 |   84.61 |   88.47 | 25-26,71-78,182-202,261-266                   
+  OTPService.js  |   96.92 |    76.08 |   84.61 |   96.92 | 15-16,19-20                                   
+-----------------|---------|----------|---------|---------|-----------------------------------------------
+PASS tests/validators.test.js
+  √ TC-U01: validasi username (17 ms)
+  √ TC-U02: validasi username (1 ms)
+  √ TC-U03: validasi username (3 ms)
+  √ TC-U04: validasi username (1 ms)
+  √ TC-U05: validasi username (1 ms)
+  √ TC-U06: validasi username (1 ms)
+  √ TC-U07: validasi username (1 ms)
+  √ TC-U10: validasi username
+  √ TC-U11: validasi username
+  √ TC-PATH-04: check_username menolak karakter awal yang tidak diizinkan (2 ms)
+  √ TC-P01: batas panjang password (1 ms)
+  √ TC-P02: batas panjang password
+  √ TC-P03: batas panjang password
+  √ TC-P04: batas panjang password (11 ms)
+  √ TC-P05: batas panjang password
+  √ TC-P06: batas panjang password (1 ms)
+  √ TC-P07: batas panjang password (1 ms)
+  √ TC-H01: validasi nomor HP (1 ms)
+  √ TC-H02: validasi nomor HP (1 ms)
+  √ TC-H03: validasi nomor HP (1 ms)
+  √ TC-H04: validasi nomor HP (1 ms)
+  √ TC-H05: validasi nomor HP (1 ms)
+  √ TC-H06: validasi nomor HP (1 ms)
+  √ TC-H07: validasi nomor HP (1 ms)
+  √ TC-H08: validasi nomor HP (1 ms)
+  √ TC-H09: validasi nomor HP
+
+PASS tests/otpService.test.js
+  √ TC-O01: verifikasi OTP sesuai input dan waktu (26 ms)
+  √ TC-O02: verifikasi OTP sesuai input dan waktu (4 ms)
+  √ TC-O03: verifikasi OTP sesuai input dan waktu (1 ms)
+  √ TC-O04: verifikasi OTP sesuai input dan waktu (2 ms)
+  √ TC-O05: verifikasi OTP sesuai input dan waktu (1 ms)
+  √ TC-O06: verifikasi OTP sesuai input dan waktu
+  √ TC-O09: verifikasi OTP sesuai input dan waktu
+  √ TC-O10: verifikasi OTP sesuai input dan waktu (1 ms)
+  √ TC-O07: tiga kegagalan memblokir percobaan berikutnya termasuk kode benar (4 ms)
+  √ TC-O08: kirim ulang sebelum jeda selesai ditolak (1 ms)
+  √ TC-O11: kirim ulang mengganti OTP, mengabaikan kode lama, dan mereset attempt (3 ms)
+  √ TC-O12: OTP sukses hanya dapat dipakai sekali (2 ms)
+  √ TC-O13: verifikasi OTP yang belum diminta ditolak (1 ms)
+  √ TC-PATH-01: verifyOTP menerima jalur kode null ke hasil OTP_EMPTY (2 ms)
+  √ TC-PATH-02: verifyOTP menerima jalur kode undefined ke hasil OTP_EMPTY (1 ms)
+
+PASS tests/authService.test.js
+  √ TC-U08: registrasi dengan username terpakai ditolak (99 ms)
+  √ TC-U09: login username yang tidak terdaftar memakai pesan generik (2 ms)
+  √ TC-R01: registrasi valid yang belum terdaftar lolos DATA_VALID (2 ms)
+  √ TC-R02: registrasi nomor HP yang sudah terdaftar ditolak (78 ms)
+  √ TC-R03: createPassword sebelum OTP diverifikasi ditolak (1 ms)
+  √ TC-R04: OTP benar dan password valid menyimpan akun terverifikasi dengan hash (105 ms)
+  √ TC-R05: password tujuh karakter setelah OTP benar ditolak tanpa membuat akun (1 ms)
+  √ TC-L01: login dengan username dan password benar membuat sesi (157 ms)
+  √ TC-L02: password salah menghasilkan LOGIN_FAILED generik (160 ms)
+  √ TC-L03: username kosong ditolak oleh validasi sebelum pencarian database (3 ms)
+  √ TC-PATH-03: login password tidak valid berhenti sebelum pencarian database (1 ms)
+  √ TC-L04: konfigurasi wajib OTP mengirim OTP dan belum membuat sesi (148 ms)
+  √ TC-L05: login dengan OTP benar membuat sesi (79 ms)
+  √ TC-L06: OTP login salah ditolak tanpa membuat sesi (75 ms)
+  √ TC-L07: akun tidak ada dan password salah menghasilkan pesan login yang sama (146 ms)
+  √ TC-F01: OTP reset terverifikasi mengubah password dan mendukung login baru (283 ms)
+  √ TC-F02: reset password tanpa OTP terverifikasi ditolak (96 ms)
+  √ TC-F03: reset password untuk nomor belum terdaftar ditolak dengan pesan yang ditetapkan
+  √ TC-LO01: logout pada sesi aktif menginvalidasi sesi (136 ms)
+  √ TC-LO02: logout dengan token yang tidak dikenal mengembalikan false tanpa exception (1 ms)
+  √ TC-LO03: sesi menjadi tidak aktif setelah lewat satu jam (132 ms)
+
+Test Suites: 3 passed, 3 total
+Tests:       62 passed, 62 total
+Snapshots:   0 total
+Time:        5.182 s
+Ran all test suites.

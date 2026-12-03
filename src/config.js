@@ -12,7 +12,12 @@ module.exports = Object.freeze({
   OTP_TTL_MS: 5 * 60 * 1000,
   OTP_MAX_ATTEMPTS: 3,
   OTP_RESEND_DELAY_MS: 60 * 1000,
+  DEMO_OTP_RESEND_DELAY_MS: 3 * 1000,
   SESSION_TTL_MS: 60 * 60 * 1000,
+  SESSION_TOKEN_BYTES: 32,
+  // ASUMSI: gunakan salt 16 byte dan hasil scrypt 64 byte.
+  SCRYPT_SALT_BYTES: 16,
+  SCRYPT_KEY_LENGTH: 64,
   OTP_CHANNEL: 'SMS',
   LOGIN_REQUIRES_OTP: false
 });
