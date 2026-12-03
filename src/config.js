@@ -1,0 +1,15 @@
+// src/config.js — konstanta aturan bisnis.
+
+module.exports = Object.freeze({
+  PHONE_MIN_DIGITS: 10,
+  PHONE_MAX_DIGITS: 13,
+  PASSWORD_MIN_LENGTH: 8,
+  PASSWORD_MAX_LENGTH: 16,
+  OTP_LENGTH: 6,
+  OTP_TTL_MS: 60000,
+  OTP_RESEND_DELAY_MS: 60000,
+  OTP_MAX_RESENDS: 4,
+  DEMO_OTP_RESEND_DELAY_MS: 3000,
+  SCRYPT_SALT_BYTES: 16,
+  SCRYPT_KEY_LENGTH: 64
+});
