@@ -49,9 +49,9 @@ async function main() {
     // C7: pengguna memilih lupa password.
     else if (action === 'forgot') await forgotPasswordFlow(authService, otpService, select, input, password);
     // C8: pengguna membuka akun saat login.
-    else if (action === 'account') showAccount(userStore, session);
+    else if (action === 'account') await showAccount(userStore, session, input);
     // C9: pengguna keluar dari sesi login.
-    else if (action === 'logout') logoutFlow(authService);
+    else if (action === 'logout') await logoutFlow(authService, input);
   }
 }
 
@@ -86,7 +86,7 @@ async function registrationFlow(auth, otpService, select, input, password) {
     const phoneInput = await input({ message: messages.CLI_PHONE_PROMPT });
     const started = auth.startRegistration(phoneInput);
     // C1: nomor gagal divalidasi.
-    if (!started.ok) { printError(started); return; }
+    if (!started.ok) { await printErrorAndWait(started, input); return; }
     // C2: nomor sudah terdaftar.
     if (started.status === 'ALREADY_REGISTERED') {
       const action = await select({ message: messages.REGISTERED, choices: [
@@ -103,19 +103,19 @@ async function registrationFlow(auth, otpService, select, input, password) {
       printSuccess(started.otpMessage);
       const otpCode = await collectOtp(auth.verifyRegistrationOtp, auth, otpService, phoneInput, select, input);
       if (otpCode === null) return;
-      await promptRegistrationPassword(auth, phoneInput, otpCode, password);
+      await promptRegistrationPassword(auth, phoneInput, otpCode, input, password);
       return;
     }
   }
 }
 
-async function promptRegistrationPassword(auth, phoneInput, otpCode, password) {
+async function promptRegistrationPassword(auth, phoneInput, otpCode, input, password) {
   while (true) {
     const newPassword = await password({ message: messages.CLI_NEW_PASSWORD_PROMPT });
     const result = auth.completeRegistration(phoneInput, otpCode, newPassword);
     // C1: akun berhasil dibuat.
     if (result.ok) { printSuccess(messages.CLI_REGISTERED_SUCCESS); return; }
-    printError(result);
+    await printErrorAndWait(result, input);
     // C2: password tidak memenuhi aturan dan dapat dimasukkan ulang.
     if (PASSWORD_ERROR_CODES.has(result.code)) continue;
     return;
@@ -131,14 +131,14 @@ async function loginFlow(auth, input, password, knownPhone) {
   // C2: kredensial valid.
   if (result.ok) printSuccess(messages.CLI_LOGIN_SUCCESS);
   // C3: kredensial tidak valid.
-  else printError(result);
+  else await printErrorAndWait(result, input);
 }
 
 async function forgotPasswordFlow(auth, otpService, select, input, password) {
   const phoneInput = await input({ message: messages.CLI_PHONE_PROMPT });
   const started = auth.startForgotPassword(phoneInput);
   // C1: permintaan lupa password gagal.
-  if (!started.ok) { printError(started); return; }
+  if (!started.ok) { await printErrorAndWait(started, input); return; }
   printSuccess(started.otpMessage);
   const otpCode = await collectOtp(auth.verifyForgotPasswordOtp, auth, otpService, phoneInput, select, input);
   if (otpCode === null) return;
@@ -147,7 +147,7 @@ async function forgotPasswordFlow(auth, otpService, select, input, password) {
     const result = auth.completeForgotPassword(phoneInput, otpCode, newPassword);
     // C2: password berhasil diperbarui.
     if (result.ok) { printSuccess(messages.CLI_RESET_SUCCESS); return; }
-    printError(result);
+    await printErrorAndWait(result, input);
     // C3: password tidak memenuhi aturan dan dapat dimasukkan ulang.
     if (PASSWORD_ERROR_CODES.has(result.code)) continue;
     return;
@@ -165,7 +165,7 @@ async function collectOtp(verifyOtp, auth, otpService, phoneInput, select, input
     if (action === 'resend') {
       const sent = otpService.resendOtp(normalizedPhone);
       // C2: kirim ulang ditolak oleh layanan OTP.
-      if (!sent.ok) printError(sent);
+      if (!sent.ok) await printErrorAndWait(sent, input);
       // C3: OTP baru berhasil dikirim.
       else printSuccess(sent.message);
       continue;
@@ -174,24 +174,29 @@ async function collectOtp(verifyOtp, auth, otpService, phoneInput, select, input
     const result = verifyOtp.call(auth, phoneInput, otpCode);
     // C4: OTP valid dan sudah dikonsumsi oleh layanan.
     if (result.ok) return otpCode;
-    printError(result);
+    await printErrorAndWait(result, input);
   }
 }
 
-function showAccount(userStore, session) {
+async function showAccount(userStore, session, input) {
   const account = userStore.findByPhone(session.current());
   // C1: akun sesi tersedia di penyimpanan.
   if (account) printSuccess(`${messages.CLI_ACCOUNT_LABEL}: ${account.phone}`);
   // C2: sesi tidak lagi memiliki akun tersimpan.
-  else printError({ code: 'ACCOUNT_NOT_FOUND' });
+  else await printErrorAndWait({ code: 'ACCOUNT_NOT_FOUND' }, input);
 }
 
-function logoutFlow(auth) {
+async function logoutFlow(auth, input) {
   const loggedOut = auth.logout();
   // C1: sesi berhasil dihapus.
   if (loggedOut) printSuccess(messages.CLI_LOGOUT_SUCCESS);
   // C2: tidak ada sesi untuk dihapus.
-  else printError({ code: 'LOGOUT_FAILED' });
+  else await printErrorAndWait({ code: 'LOGOUT_FAILED' }, input);
+}
+
+async function printErrorAndWait(result, input) {
+  printError(result);
+  await input({ message: messages.CLI_PRESS_ENTER });
 }
 
 function printError(result) {

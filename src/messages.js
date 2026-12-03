@@ -35,6 +35,6 @@ module.exports = Object.freeze({
   CLI_LOGIN_SUCCESS: 'Berhasil log in.',
   CLI_RESET_SUCCESS: 'Password berhasil diubah.',
   CLI_LOGOUT_SUCCESS: 'Berhasil log out.',
-  CLI_PRESS_ENTER: 'Tekan Enter untuk kembali ke menu.',
+  CLI_PRESS_ENTER: 'Tekan Enter untuk melanjutkan.',
   CLI_GENERIC_ERROR: 'Terjadi kesalahan. Silakan coba lagi.'
 });

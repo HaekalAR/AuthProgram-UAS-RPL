@@ -10,69 +10,69 @@ All files       |   94.51 |    73.54 |   93.18 |   94.51 |
  userStore.js   |   94.11 |    46.15 |     100 |   94.11 | 24-26                                                 
  validators.js  |   94.73 |    93.75 |   83.33 |   94.73 | 40-45                                                 
 ----------------|---------|----------|---------|---------|-------------------------------------------------------
+PASS tests/otpService.test.js
+  √ TC-OT-01: OTP benar diterima pada detik ke-10 (15 ms)
+  √ TC-OT-02: OTP salah menghasilkan pesan Shopee
+  √ TC-OT-03: kode OTP dengan format salah ditolak (1 ms)
+  √ TC-OT-04: kode OTP dengan format salah ditolak (1 ms)
+  √ TC-OT-05: OTP masih valid tepat 60.000 ms setelah dikirim (1 ms)
+  √ TC-OT-06: OTP kedaluwarsa setelah 60.001 ms (1 ms)
+  √ TC-OT-07: verifikasi tanpa permintaan OTP menghasilkan OTP_NOT_REQUESTED
+  √ TC-OT-08: kirim ulang sebelum 60 detik ditolak (1 ms)
+  √ TC-OT-09: kirim ulang mengganti kode dan membatalkan kode lama (2 ms)
+  √ TC-OT-10: kirim ulang kelima kali ditolak (2 ms)
+  √ TC-OT-11: OTP yang sukses diverifikasi hanya sekali pakai
+
 PASS tests/validators.test.js
-  √ TC-PH-01: validasi nomor HP 081234567890 (15 ms)
+  √ TC-PH-01: validasi nomor HP 081234567890 (14 ms)
   √ TC-PH-02: validasi nomor HP +6281234567890 (1 ms)
   √ TC-PH-03: validasi nomor HP 6281234567890 (1 ms)
-  √ TC-PH-04: validasi nomor HP  (2 ms)
+  √ TC-PH-04: validasi nomor HP  (3 ms)
   √ TC-PH-05: validasi nomor HP abcdefg (1 ms)
   √ TC-PH-06: validasi nomor HP 0812-3456 7890 (1 ms)
   √ TC-PH-07: validasi nomor HP 067676767676767 (1 ms)
   √ TC-PH-08: validasi nomor HP 081234567 (1 ms)
   √ TC-PH-09: validasi nomor HP 0812345678 (1 ms)
   √ TC-PH-10: validasi nomor HP 0812345678901
-  √ TC-PH-11: validasi nomor HP 08123456789012
+  √ TC-PH-11: validasi nomor HP 08123456789012 (1 ms)
   √ TC-PW-01: validasi password (1 ms)
   √ TC-PW-02: validasi password (1 ms)
-  √ TC-PW-03: validasi password (1 ms)
+  √ TC-PW-03: validasi password
   √ TC-PW-04: validasi password
   √ TC-PW-05: validasi password (1 ms)
-  √ TC-PW-06: validasi password
-  √ TC-PW-07: validasi password (1 ms)
+  √ TC-PW-06: validasi password (1 ms)
+  √ TC-PW-07: validasi password
   √ TC-PW-08: validasi password (1 ms)
-  √ TC-PW-09: validasi password
+  √ TC-PW-09: validasi password (1 ms)
   √ TC-PW-10: validasi password
-  √ TC-PATH-01: password null menutup cabang kosong C1 (1 ms)
-  √ TC-PATH-02: password undefined menutup cabang kosong C2
+  √ TC-PATH-01: password null menutup cabang kosong C1
+  √ TC-PATH-02: password undefined menutup cabang kosong C2 (1 ms)
   √ TC-PATH-03: password bukan teks menutup cabang C4
-  √ TC-PATH-04: karakter non-ASCII menutup cabang C8 (1 ms)
-  √ TC-PATH-05: tanda baca ASCII [ menutup cabang gagal batas C11
-  √ TC-PATH-06: tanda baca ASCII { menutup cabang gagal batas C13 (1 ms)
+  √ TC-PATH-04: karakter non-ASCII menutup cabang C8
+  √ TC-PATH-05: tanda baca ASCII [ menutup cabang gagal batas C11 (1 ms)
+  √ TC-PATH-06: tanda baca ASCII { menutup cabang gagal batas C13
   √ TC-PATH-09: password valid mengunjungi rute huruf kecil sebelum huruf besar (1 ms)
 
-PASS tests/otpService.test.js
-  √ TC-OT-01: OTP benar diterima pada detik ke-10 (16 ms)
-  √ TC-OT-02: OTP salah menghasilkan pesan Shopee
-  √ TC-OT-03: kode OTP dengan format salah ditolak (1 ms)
-  √ TC-OT-04: kode OTP dengan format salah ditolak (1 ms)
-  √ TC-OT-05: OTP masih valid tepat 60.000 ms setelah dikirim (1 ms)
-  √ TC-OT-06: OTP kedaluwarsa setelah 60.001 ms (1 ms)
-  √ TC-OT-07: verifikasi tanpa permintaan OTP menghasilkan OTP_NOT_REQUESTED (1 ms)
-  √ TC-OT-08: kirim ulang sebelum 60 detik ditolak (1 ms)
-  √ TC-OT-09: kirim ulang mengganti kode dan membatalkan kode lama (1 ms)
-  √ TC-OT-10: kirim ulang kelima kali ditolak (2 ms)
-  √ TC-OT-11: OTP yang sukses diverifikasi hanya sekali pakai (1 ms)
-
 PASS tests/authService.test.js
-  √ TC-RG-01: registrasi nomor valid belum terdaftar mengirim OTP (19 ms)
+  √ TC-RG-01: registrasi nomor valid belum terdaftar mengirim OTP (16 ms)
   √ TC-RG-02: registrasi nomor yang sudah terdaftar memberi status ALREADY_REGISTERED (1 ms)
   √ TC-RG-03: registrasi nomor tidak valid memberi PHONE_* dan pesan nomor salah (3 ms)
-  √ TC-RG-04: OTP dan password valid membuat akun dengan password ter-hash (81 ms)
+  √ TC-RG-04: OTP dan password valid membuat akun dengan password ter-hash (83 ms)
   √ TC-RG-05: password tidak valid menolak registrasi dan akun tidak dibuat (1 ms)
-  √ TC-LG-01: login benar mengaktifkan sesi (154 ms)
-  √ TC-LG-02: password salah mengembalikan LOGIN_FAILED generik (152 ms)
-  √ TC-LG-03: akun tidak ada memakai pesan LOGIN_FAILED yang sama (161 ms)
+  √ TC-LG-01: login benar mengaktifkan sesi (147 ms)
+  √ TC-LG-02: password salah mengembalikan LOGIN_FAILED generik (147 ms)
+  √ TC-LG-03: akun tidak ada memakai pesan LOGIN_FAILED yang sama (157 ms)
   √ TC-LG-04: identifier kosong atau password kosong menghasilkan LOGIN_FAILED (1 ms)
-  √ TC-PATH-07: password nonkosong tetapi formatnya tidak valid menghasilkan LOGIN_FAILED
-  √ TC-PATH-08: identifier nonkosong dengan format nomor salah menghasilkan LOGIN_FAILED (1 ms)
-  √ TC-FP-01: lupa password dengan nomor tidak valid memberi pesan nomor salah
+  √ TC-PATH-07: password nonkosong tetapi formatnya tidak valid menghasilkan LOGIN_FAILED (1 ms)
+  √ TC-PATH-08: identifier nonkosong dengan format nomor salah menghasilkan LOGIN_FAILED
+  √ TC-FP-01: lupa password dengan nomor tidak valid memberi pesan nomor salah (1 ms)
   √ TC-FP-02: lupa password untuk nomor belum terdaftar memberi ACCOUNT_NOT_FOUND (1 ms)
-  √ TC-FP-03: reset password mengganti kredensial lama dengan yang baru (302 ms)
-  √ TC-LO-01: logout saat login mengembalikan true dan menghapus sesi (163 ms)
+  √ TC-FP-03: reset password mengganti kredensial lama dengan yang baru (315 ms)
+  √ TC-LO-01: logout saat login mengembalikan true dan menghapus sesi (161 ms)
   √ TC-LO-02: logout saat belum login mengembalikan false tanpa error (1 ms)
 
 Test Suites: 3 passed, 3 total
 Tests:       55 passed, 55 total
 Snapshots:   0 total
-Time:        3.516 s
+Time:        2.891 s, estimated 3 s
 Ran all test suites.
