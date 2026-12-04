@@ -1,4 +1,4 @@
-use strict';
+'use strict';
 
 const Database = require('../src/db/Database');
 const OTPService = require('../src/services/OTPService');

@@ -1,4 +1,4 @@
-use strict';
+'use strict';
 
 const { check_username, check_phone, check_password } = require('../src/validators');
 const messages = require('../src/messages');

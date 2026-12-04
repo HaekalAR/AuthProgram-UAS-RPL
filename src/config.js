@@ -1,4 +1,4 @@
-use strict';
+'use strict';
 
 module.exports = Object.freeze({
   USERNAME_MIN_LENGTH: 4,
