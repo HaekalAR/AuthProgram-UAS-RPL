@@ -1,8 +1,6 @@
-// Model OTPCode dari class diagram.
-'use strict';
+use strict';
 
 class OTPCode {
-  // ASUMSI: constructor menerima object berisi atribut OTPCode.
   constructor(data = {}) {
     this.otpId = data.otpId;
     this.code = data.code;
@@ -14,13 +12,11 @@ class OTPCode {
   }
 
   isExpired(now) {
-    // C1: waktu sekarang melewati expired_At.
     if (now.getTime() > this.expired_At.getTime()) return true;
     return false;
   }
 
   isMatch(input) {
-    // C1: bandingkan kode sebagai string.
     if (String(input) === String(this.code)) return true;
     return false;
   }
